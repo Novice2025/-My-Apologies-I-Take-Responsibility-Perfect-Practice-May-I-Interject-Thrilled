@@ -1,0 +1,1363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lego Disruptive Block Chain by Daby</title>
+    <!-- Mermaid JS for Diagrams -->
+    <script src="https://cdn.jsdelivr.net/npm/mermaid@10.6.1/dist/mermaid.min.js"></script>
+    <style>
+        :root {
+            --bg-dark: #0f1115;
+            --bg-card: #181b21;
+            --accent: #00ff9d; /* Neon Green */
+            --accent-dim: rgba(0, 255, 157, 0.1);
+            --text-main: #ffffff;
+            --text-muted: #a0a0a0;
+            --border: #2d333b;
+            --brazil-yellow: #ffcc00;
+            --brazil-green: #009c3b;
+            --error: #ff4d4d;
+            --vs-color: #ff0055;
+            --power-color: #00ccff;
+            --bridge-color: #ff9900;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            line-height: 1.6;
+            padding-bottom: 50px;
+        }
+
+        /* --- NEW HIGHLIGHT CLASSES --- */
+        .h-yellow { color: #ffe600; font-weight: bold; }
+        .h-cyan { color: #00f2ff; font-weight: bold; }
+        .h-pink { color: #ff00aa; font-weight: bold; }
+        .h-under { text-decoration: underline; text-decoration-color: rgba(255,255,255,0.5); text-underline-offset: 3px; }
+        .h-box { background: rgba(255,255,255,0.1); padding: 0 4px; border-radius: 3px; }
+
+        /* Header */
+        header {
+            background: linear-gradient(90deg, #000 0%, #1a1a1a 100%);
+            padding: 2rem;
+            border-bottom: 1px solid var(--border);
+            text-align: center;
+        }
+
+        h1 {
+            font-size: 2rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            background: linear-gradient(to right, #fff, var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 0.5rem;
+        }
+
+        .subtitle { color: var(--text-muted); font-size: 0.9rem; }
+
+        /* Navigation Tabs */
+        .nav-container {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            padding: 20px;
+            flex-wrap: wrap;
+            background: rgba(255,255,255,0.02);
+        }
+
+        .nav-btn {
+            background: transparent;
+            border: 1px solid var(--border);
+            color: var(--text-muted);
+            padding: 12px 24px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .nav-btn:hover { border-color: var(--accent); color: var(--text-main); }
+        .nav-btn.active {
+            background: var(--accent);
+            color: #000;
+            border-color: var(--accent);
+            box-shadow: 0 0 15px var(--accent-dim);
+        }
+
+        /* Main Content */
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .intro-section {
+            background: var(--bg-card);
+            padding: 30px;
+            border-left: 4px solid var(--accent);
+            margin-bottom: 30px;
+        }
+
+        .intro-title { font-size: 1.5rem; margin-bottom: 10px; color: var(--accent); }
+        .intro-text { color: var(--text-muted); font-size: 1.1rem; }
+
+        /* Diagram Container */
+        .diagram-container {
+            background: rgba(0,0,0,0.3);
+            border: 1px dashed var(--border);
+            padding: 20px;
+            margin-top: 20px;
+            border-radius: 8px;
+            text-align: center;
+        }
+        .diagram-label {
+            color: var(--accent);
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        /* Specific Situation Box */
+        .situation-box {
+            background: rgba(0, 255, 157, 0.05); /* Light accent background */
+            border: 1px solid var(--accent);
+            padding: 20px;
+            margin-top: 20px;
+            border-radius: 4px;
+        }
+        .situation-title {
+            color: var(--accent);
+            font-weight: bold;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .situation-title .icon {
+            font-size: 1.2rem;
+        }
+        .situation-text {
+            color: #ddd;
+            font-size: 1rem;
+            line-height: 1.5;
+        }
+        /* Specific styles for situation points */
+        .situation-point {
+            margin-bottom: 10px;
+            padding-left: 15px;
+            position: relative;
+        }
+        .situation-point::before {
+            content: '•';
+            position: absolute;
+            left: 0;
+            font-weight: bold;
+        }
+        .situation-point-text {
+            font-weight: bold;
+        }
+        .situation-point-explanation {
+            font-size: 0.95rem;
+            color: var(--text-muted);
+            display: block;
+            margin-top: 2px;
+        }
+
+
+        /* Comparison Box */
+        .comparison-box {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--border);
+            padding: 20px;
+            margin-top: 20px;
+            border-radius: 4px;
+        }
+        .comp-title { color: var(--vs-color); font-weight: bold; text-transform: uppercase; font-size: 0.9rem; margin-bottom: 15px; text-align: center; }
+        .comp-grid {
+            display: grid;
+            grid-template-columns: 1fr auto 1fr; /* Text | VS | Text */
+            align-items: center;
+            gap: 15px;
+        }
+        .comp-card {
+            background: rgba(0,0,0,0.2);
+            padding: 15px;
+            border-radius: 5px;
+            border-left: 3px solid var(--vs-color);
+        }
+        .comp-card .phrase { font-weight: bold; font-size: 1.1rem; margin-bottom: 5px; }
+        .comp-card .context { font-size: 0.9rem; color: var(--text-muted); }
+        .comp-vs {
+            color: var(--vs-color);
+            font-weight: bold;
+            font-size: 1.5rem;
+            text-align: center;
+        }
+
+        /* Power Move Section */
+        .power-section {
+            background: rgba(0, 204, 255, 0.05); /* Light power color background */
+            border: 1px solid var(--power-color);
+            padding: 20px;
+            margin-top: 20px;
+            border-radius: 4px;
+        }
+        .power-title {
+            color: var(--power-color);
+            font-weight: bold;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+        .power-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+        .power-example-card {
+            background: rgba(0,0,0,0.2);
+            padding: 15px;
+            border-radius: 5px;
+            border-left: 3px solid;
+        }
+        .power-example-card.bad { border-color: var(--error); }
+        .power-example-card.good { border-color: var(--accent); }
+        .power-example-card .label {
+            font-weight: bold;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            margin-bottom: 5px;
+            display: block;
+        }
+        .power-example-card.bad .label { color: var(--error); }
+        .power-example-card.good .label { color: var(--accent); }
+        .power-example-card .text { font-size: 1rem; color: #ddd; }
+        .power-note {
+            font-size: 0.9rem;
+            margin-top: 15px;
+            text-align: center;
+            color: var(--text-muted);
+        }
+
+        /* Distinction Matrix Section */
+        .distinction-section {
+            background: rgba(255, 0, 85, 0.05); /* Light vs color background */
+            border: 1px solid var(--vs-color);
+            padding: 20px;
+            margin-top: 20px;
+            border-radius: 4px;
+        }
+        .distinction-title {
+            color: var(--vs-color);
+            font-weight: bold;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+        .distinction-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+        }
+        .dist-card {
+            background: rgba(0,0,0,0.2);
+            padding: 15px;
+            border-radius: 5px;
+            border-left: 3px solid;
+        }
+        .dist-card.formal { border-color: var(--power-color); }
+        .dist-card.informal { border-color: var(--error); }
+        .dist-card.neutral { border-color: var(--accent); }
+        .dist-head {
+            font-weight: bold;
+            font-size: 1.1rem;
+            margin-bottom: 5px;
+        }
+        .dist-def { font-size: 0.95rem; color: #ccc; margin-bottom: 8px; }
+        .dist-ex { font-size: 0.85rem; color: var(--text-muted); font-style: italic; }
+
+        /* Bridge Expression Section */
+        .bridge-section {
+            background: rgba(255, 153, 0, 0.05); /* Light bridge color background */
+            border: 1px solid var(--bridge-color);
+            padding: 20px;
+            margin-top: 20px;
+            border-radius: 4px;
+        }
+        .bridge-title {
+            color: var(--bridge-color);
+            font-weight: bold;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+        .bridge-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 15px;
+        }
+        .bridge-card {
+            background: rgba(0,0,0,0.2);
+            padding: 15px;
+            border-radius: 5px;
+            border-left: 3px solid var(--bridge-color);
+        }
+        .bridge-example { font-weight: bold; font-size: 1.05rem; margin-bottom: 5px; }
+        .bridge-context { font-size: 0.9rem; color: var(--text-muted); }
+
+        /* Scenarios Grid */
+        .scenarios-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .card {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 20px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+            transition: transform 0.2s ease-in-out;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.85rem;
+            color: var(--accent);
+            margin-bottom: 15px;
+            border-bottom: 1px dashed rgba(0, 255, 157, 0.2);
+            padding-bottom: 10px;
+        }
+
+        .scenario-text {
+            font-size: 1.1rem;
+            margin-bottom: 10px;
+            color: var(--text-main);
+        }
+
+        .context-text {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            margin-bottom: 15px;
+            flex-grow: 1; /* Allows context to take up available space */
+        }
+
+        .brazil-box {
+            background: rgba(0, 156, 59, 0.1); /* Brazil Green light */
+            border: 1px solid var(--brazil-green);
+            border-radius: 5px;
+            padding: 10px;
+            margin-top: 15px;
+        }
+
+        .brazil-header {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 5px;
+        }
+
+        .flag-icon {
+            font-size: 1.2rem;
+        }
+
+        .brazil-equiv-label {
+            font-size: 0.8rem;
+            color: var(--brazil-yellow);
+            text-transform: uppercase;
+            font-weight: bold;
+        }
+
+        .brazil-equiv-text {
+            font-size: 1rem;
+            color: var(--text-main);
+            display: block;
+            margin-top: 2px;
+        }
+
+        .brazil-explanation {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-top: 5px;
+        }
+
+        /* Exercise Section */
+        .exercise-section {
+            background: var(--bg-card);
+            border: 1px solid var(--accent);
+            padding: 30px;
+            margin-top: 30px;
+            border-radius: 8px;
+            text-align: center;
+        }
+
+        .prompt {
+            font-size: 1.2rem;
+            color: var(--accent);
+            margin-bottom: 20px;
+        }
+
+        .input-area {
+            width: 80%;
+            padding: 12px;
+            border: 1px solid var(--border);
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            border-radius: 4px;
+            font-size: 1rem;
+            margin-bottom: 15px;
+        }
+
+        .input-area::placeholder {
+            color: var(--text-muted);
+        }
+
+        .check-btn {
+            background-color: var(--accent);
+            color: #000;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: bold;
+            transition: background-color 0.3s ease, transform 0.2s ease;
+        }
+
+        .check-btn:hover {
+            background-color: #00e68a; /* Slightly darker accent */
+            transform: translateY(-2px);
+        }
+
+        .feedback {
+            margin-top: 20px;
+            font-size: 1.1rem;
+            font-weight: bold;
+        }
+
+        .feedback.success {
+            color: var(--accent);
+        }
+
+        .feedback.error {
+            color: var(--error);
+        }
+
+        /* Responsive Adjustments */
+        @media (max-width: 768px) {
+            .nav-container {
+                flex-direction: column;
+                align-items: center;
+            }
+            .nav-btn {
+                width: 90%;
+                margin-bottom: 10px;
+            }
+            .scenarios-grid {
+                grid-template-columns: 1fr;
+            }
+            .comp-grid {
+                grid-template-columns: 1fr;
+            }
+            .comp-vs {
+                margin: 10px 0;
+            }
+            .power-grid {
+                grid-template-columns: 1fr;
+            }
+            .distinction-grid {
+                grid-template-columns: 1fr;
+            }
+            .input-area {
+                width: 95%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Lego Disruptive Block Chain by Daby</h1>
+        <p class="subtitle">Mastering Professional English for Brazilian Executives</p>
+    </header>
+
+    <div class="nav-container">
+        <button class="nav-btn active" onclick="switchTab('my-apologies')">My Apologies</button>
+        <button class="nav-btn" onclick="switchTab('i-take-responsibility')">I Take Responsibility</button>
+        <button class="nav-btn" onclick="switchTab('perfect-practice')">Perfect Practice</button>
+        <button class="nav-btn" onclick="switchTab('may-i-interject')">May I Interject?</button>
+        <button class="nav-btn" onclick="switchTab('thrilled')">Thrilled</button>
+    </div>
+
+    <div class="container" id="content-area">
+        <!-- Content will be rendered here by JavaScript -->
+    </div>
+
+    <script>
+        const lessonData = {
+            "my-apologies": {
+                title: "My Apologies for the Oversight",
+                why: "This phrase is a professional and formal way to apologize for a mistake or something that was missed. It conveys a higher degree of accountability and politeness than a simple 'Sorry.' It's particularly useful in written communication or formal meetings where precision and respect are paramount.",
+                diagramCode: "", // Placeholder for future diagram
+                specificSituation: {
+                    title: "When to Use 'My Apologies for the Oversight'",
+                    intro: "This phrase is ideal for acknowledging a mistake or omission in a professional context, demonstrating accountability and respect.",
+                    points: [
+                        {
+                            text: "Missing a Deadline",
+                            explanation: "When a project deadline was inadvertently missed or an important task was overlooked.",
+                            color: "#00f2ff" // h-cyan
+                        },
+                        {
+                            text: "Incorrect Information",
+                            explanation: "If incorrect data or information was provided in a report or presentation.",
+                            color: "#ff00aa" // h-pink
+                        },
+                        {
+                            text: "Unanswered Email/Request",
+                            explanation: "For a delayed response to an important email or a forgotten request.",
+                            color: "#ffe600" // h-yellow
+                        },
+                        {
+                            text: "Scheduling Conflict",
+                            explanation: "When a scheduling error caused inconvenience to others.",
+                            color: "#00f2ff" // h-cyan
+                        },
+                        {
+                            text: "Error in Documentation",
+                            explanation: "If a critical detail was omitted or incorrect in official documents.",
+                            color: "#ff00aa" // h-pink
+                        }
+                    ]
+                },
+                comparison: {
+                    title: "Comparing Apologies",
+                    items: [
+                        {
+                            phrase1: "My apologies for the oversight.",
+                            context1: "Formal, takes responsibility, professional.",
+                            phrase2: "Sorry, I forgot.",
+                            context2: "Informal, less professional, can sound dismissive."
+                        },
+                        {
+                            phrase1: "My apologies for the oversight.",
+                            context1: "Acknowledges a specific error or omission.",
+                            phrase2: "I apologize for the mistake.",
+                            context2: "More general, 'oversight' specifically implies something was missed."
+                        }
+                    ]
+                },
+                powerMove: {
+                    title: "The Power of 'Oversight'",
+                    bad: {
+                        label: "Weak Apology",
+                        text: "I'm sorry if I missed something."
+                    },
+                    good: {
+                        label: "Strong Apology",
+                        text: "My apologies for the oversight in the report; I've corrected it."
+                    },
+                    note: "Using 'oversight' specifically points to something that was missed, rather than a general error, making the apology more precise and professional."
+                },
+                scenarios: [
+                    {
+                        company: "Tech Solutions Inc.",
+                        role: "Project Manager",
+                        name: "Ana Silva",
+                        text: "I noticed the budget report was missing the Q3 projections. My apologies for the oversight.",
+                        context: "Ana is addressing her team after realizing a crucial section was left out of a financial report.",
+                        brazilEquiv: "Desculpe, esqueci de incluir.",
+                        brazilTip: "Brazilians often use 'Desculpe, esqueci' (Sorry, I forgot), which is too informal and lacks the professional accountability of 'My apologies for the oversight.' The English phrase emphasizes a professional lapse rather than a simple memory issue."
+                    },
+                    {
+                        company: "Global Marketing Co.",
+                        role: "Marketing Director",
+                        name: "Carlos Mendes",
+                        text: "My apologies for the oversight regarding the client's preferred branding guidelines. We will ensure all future materials comply.",
+                        context: "Carlos is responding to a client's complaint about incorrect branding in a new campaign.",
+                        brazilEquiv: "Peço desculpas pelo erro.",
+                        brazilTip: "'Peço desculpas pelo erro' (I apologize for the error) is good, but 'oversight' specifically highlights that a detail was missed, which can be more precise in a professional context, showing attention to detail even in apology."
+                    },
+                    {
+                        company: "Financial Services Group",
+                        role: "Analyst",
+                        name: "Juliana Costa",
+                        text: "My apologies for the oversight in not including the updated market data in my presentation. I've sent the revised version.",
+                        context: "Juliana realizes she used outdated data in a presentation to senior management.",
+                        brazilEquiv: "Desculpe, não vi isso.",
+                        brazilTip: "'Desculpe, não vi isso' (Sorry, I didn't see that) is too casual. 'Oversight' implies a more formal review process where something *should* have been caught, enhancing professional responsibility."
+                    },
+                    {
+                        company: "Logistics & Supply Chain",
+                        role: "Operations Lead",
+                        name: "Ricardo Lima",
+                        text: "My apologies for the oversight in the inventory count; we'll conduct a full recount immediately.",
+                        context: "Ricardo addresses a discrepancy in the warehouse inventory.",
+                        brazilEquiv: "Foi um erro meu.",
+                        brazilTip: "'Foi um erro meu' (It was my mistake) is direct but less formal. 'Oversight' softens the blow slightly while still taking full responsibility, suggesting a systemic check was missed rather than just a personal blunder."
+                    },
+                    {
+                        company: "Healthcare Innovations",
+                        role: "HR Manager",
+                        name: "Patricia Souza",
+                        text: "My apologies for the oversight in processing your benefits enrollment form. It has now been expedited.",
+                        context: "Patricia is addressing an employee whose benefits enrollment was delayed.",
+                        brazilEquiv: "Desculpe pelo atraso.",
+                        brazilTip: "'Desculpe pelo atraso' (Sorry for the delay) is generic. 'Oversight' specifies *why* there was a delay (something was missed in processing), providing more clarity and professionalism."
+                    }
+                ],
+                exercise: {
+                    prompt: "Translate: 'Minhas desculpas pela falha em incluir os dados mais recentes no relatório. Vou corrigir imediatamente.'",
+                    keywords: ["my apologies", "oversight", "include", "latest data", "report", "correct immediately"],
+                    successMsg: "Excellent! You've captured the professional tone perfectly!",
+                    failMsg: "Not quite. Remember to use 'My apologies for the oversight' for a formal, accountable tone."
+                }
+            },
+            "i-take-responsibility": {
+                title: "I Take Full Responsibility for the Oversight",
+                why: "This phrase is a powerful statement of accountability, going beyond a simple apology. It's used when you want to clearly state that you accept the consequences and will act to rectify the situation. It builds trust and demonstrates leadership, especially in critical situations.",
+                diagramCode: "", // Placeholder for future diagram
+                specificSituation: {
+                    title: "When to Use 'I Take Full Responsibility for the Oversight'",
+                    intro: "This phrase is crucial for demonstrating strong leadership and accountability in situations where a mistake has occurred.",
+                    points: [
+                        {
+                            text: "Project Failure/Delay",
+                            explanation: "When a project you lead fails or is significantly delayed due to an error under your watch.",
+                            color: "#ff00aa" // h-pink
+                        },
+                        {
+                            text: "Team Error",
+                            explanation: "When a mistake made by your team reflects on your leadership.",
+                            color: "#ffe600" // h-yellow
+                        },
+                        {
+                            text: "Critical System Bug",
+                            explanation: "If a critical bug in a system you're responsible for causes significant issues.",
+                            color: "#00f2ff" // h-cyan
+                        },
+                        {
+                            text: "Client Dissatisfaction",
+                            explanation: "When a client is severely dissatisfied due to a service failure or miscommunication.",
+                            color: "#ff00aa" // h-pink
+                        },
+                        {
+                            text: "Financial Discrepancy",
+                            explanation: "If a significant financial error occurs in an area you manage.",
+                            color: "#ffe600" // h-yellow
+                        }
+                    ]
+                },
+                comparison: {
+                    title: "Levels of Accountability",
+                    items: [
+                        {
+                            phrase1: "I take full responsibility for the oversight.",
+                            context1: "Strongest, proactive, accepts consequences.",
+                            phrase2: "My apologies for the oversight.",
+                            context2: "Formal apology, acknowledges error, but less about future action/consequences."
+                        },
+                        {
+                            phrase1: "I take full responsibility for the oversight.",
+                            context1: "Implies readiness to fix and face repercussions.",
+                            phrase2: "It was my fault.",
+                            context2: "Direct, but can sound defensive or less professional without further context."
+                        }
+                    ]
+                },
+                powerMove: {
+                    title: "The Power of Taking Responsibility",
+                    bad: {
+                        label: "Shifting Blame",
+                        text: "The team missed it, but I'll try to fix it."
+                    },
+                    good: {
+                        label: "Leadership in Action",
+                        text: "I take full responsibility for the oversight in our project timeline. I've already initiated a recovery plan."
+                    },
+                    note: "This phrase is a leadership statement. It's not just an apology, but an assertion of control and commitment to resolution."
+                },
+                scenarios: [
+                    {
+                        company: "Tech Innovators Ltd.",
+                        role: "Head of Development",
+                        name: "Daniel Oliveira",
+                        text: "The recent system outage was due to an unaddressed vulnerability. I take full responsibility for the oversight and am implementing immediate security enhancements.",
+                        context: "Daniel is addressing the board after a critical system failure.",
+                        brazilEquiv: "A culpa é minha.",
+                        brazilTip: "'A culpa é minha' (It's my fault) is too direct and informal for a board meeting. 'I take full responsibility' is more professional and implies a structured approach to fixing the problem, not just admitting blame."
+                    },
+                    {
+                        company: "MegaCorp Solutions",
+                        role: "Regional Sales Director",
+                        name: "Fernanda Costa",
+                        text: "Our Q2 sales targets were missed. I take full responsibility for the oversight in our strategy and am revising our approach for Q3.",
+                        context: "Fernanda is reporting disappointing sales figures to her executive team.",
+                        brazilEquiv: "Eu sou responsável.",
+                        brazilTip: "'Eu sou responsável' (I am responsible) is a good start, but 'I take full responsibility' adds a layer of proactive acceptance of consequences and commitment to action, which is highly valued in English business culture."
+                    },
+                    {
+                        company: "Global Logistics",
+                        role: "Operations Manager",
+                        name: "Gustavo Pereira",
+                        text: "The delay in the last shipment was due to a miscommunication within my department. I take full responsibility for the oversight and am streamlining our communication protocols.",
+                        context: "Gustavo is explaining a critical shipment delay to a key client.",
+                        brazilEquiv: "Houve um erro na minha área.",
+                        brazilTip: "'Houve um erro na minha área' (There was an error in my area) distances the speaker. 'I take full responsibility' directly links the speaker to the problem and the solution, fostering trust with the client."
+                    },
+                    {
+                        company: "EduTech Platform",
+                        role: "Product Lead",
+                        name: "Helena Santos",
+                        text: "The user feedback regarding the new feature's complexity is valid. I take full responsibility for the oversight in our initial design phase and will prioritize a simplified UX.",
+                        context: "Helena is addressing negative user feedback on a newly launched product feature.",
+                        brazilEquiv: "Nós erramos no design.",
+                        brazilTip: "'Nós erramos no design' (We made a mistake in the design) diffuses responsibility. 'I take full responsibility' centralizes accountability, which is a strong leadership trait, especially when promising a fix."
+                    },
+                    {
+                        company: "Real Estate Developers",
+                        role: "Construction Director",
+                        name: "Igor Almeida",
+                        text: "The budget overrun on Project Alpha was a result of underestimated material costs. I take full responsibility for the oversight in our initial estimations and am implementing stricter cost controls.",
+                        context: "Igor is explaining a significant budget overrun to investors.",
+                        brazilEquiv: "A estimativa estava errada.",
+                        brazilTip: "'A estimativa estava errada' (The estimate was wrong) is factual but impersonal. 'I take full responsibility' adds a human element of accountability and commitment to prevent future issues, which is crucial for investor confidence."
+                    }
+                ],
+                exercise: {
+                    prompt: "Translate: 'Assumo total responsabilidade pela falha na implementação do novo sistema. Já estou trabalhando em um plano de contingência.'",
+                    keywords: ["i take full responsibility", "oversight", "implementation", "new system", "contingency plan"],
+                    successMsg: "Excellent! You've conveyed strong accountability and a proactive approach!",
+                    failMsg: "Not quite. Remember 'I take full responsibility for the oversight' for clear, professional accountability."
+                }
+            },
+            "perfect-practice": {
+                title: "Perfect Practice Makes Perfect",
+                why: "This management quote, often attributed to Vince Lombardi, emphasizes that simply repeating an action ('practice') isn't enough for improvement. Instead, it's the *quality* and *correctness* of the practice ('perfect practice') that leads to true mastery. For Brazilians, who often translate 'prática leva à perfeição' directly, understanding this nuance is crucial for achieving excellence in professional skills, especially in English communication. It's about deliberate, focused effort, not just repetition.",
+                diagramCode: "", // Placeholder for future diagram
+                specificSituation: {
+                    title: "Applying 'Perfect Practice Makes Perfect'",
+                    intro: "This principle is vital for skill development, emphasizing quality over mere repetition.",
+                    points: [
+                        {
+                            text: "Learning a New Software",
+                            explanation: "Instead of just using features randomly, focus on best practices and efficient workflows.",
+                            color: "#ffe600" // h-yellow
+                        },
+                        {
+                            text: "Public Speaking",
+                            explanation: "Practice with feedback, focusing on tone, body language, and clarity, not just memorizing words.",
+                            color: "#00f2ff" // h-cyan
+                        },
+                        {
+                            text: "Negotiation Skills",
+                            explanation: "Role-play with specific strategies and analyze outcomes, rather than just participating in many negotiations.",
+                            color: "#ff00aa" // h-pink
+                        },
+                        {
+                            text: "Writing Professional Emails",
+                            explanation: "Review and refine emails for conciseness, tone, and grammar, not just sending many emails.",
+                            color: "#ffe600" // h-yellow
+                        },
+                        {
+                            text: "Mastering a Foreign Language",
+                            explanation: "Focus on correct pronunciation, grammar, and contextual usage, not just speaking frequently.",
+                            color: "#00f2ff" // h-cyan
+                        }
+                    ]
+                },
+                comparison: {
+                    title: "Practice vs. Perfect Practice",
+                    items: [
+                        {
+                            phrase1: "Practice makes perfect.",
+                            context1: "Common saying, implies repetition alone is sufficient.",
+                            phrase2: "Perfect practice makes perfect.",
+                            context2: "Emphasizes quality, correctness, and deliberate effort."
+                        },
+                        {
+                            phrase1: "Just keep trying.",
+                            context1: "Encourages persistence, but not necessarily effective strategy.",
+                            phrase2: "Refine your technique with each attempt.",
+                            context2: "Focuses on improvement through conscious effort and correction."
+                        }
+                    ]
+                },
+                powerMove: {
+                    title: "Shifting the Mindset",
+                    bad: {
+                        label: "Ineffective Advice",
+                        text: "Just practice your English every day, and you'll get better."
+                    },
+                    good: {
+                        label: "Empowering Guidance",
+                        text: "Remember, perfect practice makes perfect. Focus on accurate pronunciation and grammar in your daily English conversations."
+                    },
+                    note: "This phrase encourages a more strategic and effective approach to skill development, moving beyond mere repetition to deliberate improvement."
+                },
+                scenarios: [
+                    {
+                        company: "Global Consulting Group",
+                        role: "Training Manager",
+                        name: "Lucas Fernandes",
+                        text: "For our new consultants, it's not just about practicing presentations; remember, perfect practice makes perfect. Focus on clarity and impact.",
+                        context: "Lucas is coaching junior consultants on improving their presentation skills.",
+                        brazilEquiv: "A prática leva à perfeição.",
+                        brazilTip: "Brazilians often say 'A prática leva à perfeição,' which is a direct translation of 'practice makes perfect.' This English quote adds the crucial nuance that *how* you practice matters most, emphasizing quality over quantity."
+                    },
+                    {
+                        company: "Software Development Co.",
+                        role: "Team Lead",
+                        name: "Mariana Rocha",
+                        text: "To reduce bugs, we need to apply 'perfect practice makes perfect' to our coding reviews, focusing on best practices, not just quick fixes.",
+                        context: "Mariana is addressing her development team about improving code quality.",
+                        brazilEquiv: "É preciso praticar mais.",
+                        brazilTip: "'É preciso praticar mais' (It's necessary to practice more) implies more repetition. The English phrase shifts the focus to *improving the method* of practice (e.g., better review processes) to achieve better results."
+                    },
+                    {
+                        company: "International Sales",
+                        role: "Sales Coach",
+                        name: "Pedro Santos",
+                        text: "Don't just make more calls; perfect practice makes perfect. Analyze your pitch, refine your responses, and then execute.",
+                        context: "Pedro is advising a sales team struggling to close deals.",
+                        brazilEquiv: "Com a prática, você melhora.",
+                        brazilTip: "'Com a prática, você melhora' (With practice, you improve) is passive. 'Perfect practice makes perfect' is an active call to strategic improvement, emphasizing deliberate learning from each interaction."
+                    },
+                    {
+                        company: "Creative Agency",
+                        role: "Art Director",
+                        name: "Sofia Castro",
+                        text: "For our designers, it's not about creating more drafts. Perfect practice makes perfect means refining your eye for detail and understanding client needs deeply.",
+                        context: "Sofia is guiding her design team on enhancing their creative output.",
+                        brazilEquiv: "Continue praticando.",
+                        brazilTip: "'Continue praticando' (Keep practicing) can imply rote repetition. The English quote encourages a more analytical and refined approach to creative work, focusing on quality and strategic thinking."
+                    },
+                    {
+                        company: "Operations Management",
+                        role: "Process Improvement Specialist",
+                        name: "Thiago Mendes",
+                        text: "To optimize our supply chain, we must embrace 'perfect practice makes perfect.' Let's analyze each step for efficiency, not just run the process faster.",
+                        context: "Thiago is leading a workshop on process optimization.",
+                        brazilEquiv: "Pratique até acertar.",
+                        brazilTip: "'Pratique até acertar' (Practice until you get it right) still focuses on the outcome of repetition. 'Perfect practice makes perfect' emphasizes optimizing the *process* of practice itself, leading to more sustainable and efficient improvements."
+                    }
+                ],
+                exercise: {
+                    prompt: "Translate: 'Não basta apenas praticar; a prática perfeita leva à perfeição, focando na técnica correta.'",
+                    keywords: ["not enough", "just practice", "perfect practice", "makes perfect", "focusing", "correct technique"],
+                    successMsg: "Fantastic! You've captured the essence of deliberate, high-quality practice!",
+                    failMsg: "Almost there! Remember the emphasis on 'perfect' practice, not just any practice."
+                }
+            },
+            "may-i-interject": {
+                title: "May I Interject for a Moment?",
+                why: "This is a highly polite and formal way to interrupt a conversation or meeting to add a point, ask a question, or shift the topic. It signals respect for the current speaker and the flow of discussion, making your interruption less disruptive and more accepted. It's particularly valuable in formal settings or when speaking with superiors.",
+                diagramCode: "", // Placeholder for future diagram
+                specificSituation: {
+                    title: "When to Use 'May I Interject for a Moment?'",
+                    intro: "This phrase is perfect for politely interrupting in formal or professional settings.",
+                    points: [
+                        {
+                            text: "Adding a Crucial Point",
+                            explanation: "When you have vital information that needs to be shared immediately to clarify or enhance the discussion.",
+                            color: "#00f2ff" // h-cyan
+                        },
+                        {
+                            text: "Asking a Clarifying Question",
+                            explanation: "If a point is unclear and needs immediate clarification to prevent misunderstanding.",
+                            color: "#ff00aa" // h-pink
+                        },
+                        {
+                            text: "Correcting an Error",
+                            explanation: "When an incorrect statement is made that could lead to significant issues if not addressed.",
+                            color: "#ffe600" // h-yellow
+                        },
+                        {
+                            text: "Managing Meeting Flow",
+                            explanation: "As a moderator or leader, to gently steer the conversation back on track or introduce a new agenda item.",
+                            color: "#00f2ff" // h-cyan
+                        },
+                        {
+                            text: "Offering a Different Perspective",
+                            explanation: "When you have a contrasting viewpoint that could add value, but you want to introduce it respectfully.",
+                            color: "#ff00aa" // h-pink
+                        }
+                    ]
+                },
+                comparison: {
+                    title: "Polite Interruptions",
+                    items: [
+                        {
+                            phrase1: "May I interject for a moment?",
+                            context1: "Very formal, respectful, seeks permission.",
+                            phrase2: "Excuse me, but...",
+                            context2: "Less formal, still polite, but more direct interruption."
+                        },
+                        {
+                            phrase1: "May I interject for a moment?",
+                            context1: "Implies a brief, focused contribution.",
+                            phrase2: "Can I jump in here?",
+                            context2: "Informal, suitable for casual team discussions."
+                        }
+                    ]
+                },
+                powerMove: {
+                    title: "Commanding Attention Respectfully",
+                    bad: {
+                        label: "Abrupt Interruption",
+                        text: "No, that's wrong. We need to consider..."
+                    },
+                    good: {
+                        label: "Smooth Transition",
+                        text: "May I interject for a moment? I have some data that might clarify this point."
+                    },
+                    note: "This phrase allows you to take control of the conversation flow without appearing rude or aggressive, maintaining a professional demeanor."
+                },
+                scenarios: [
+                    {
+                        company: "Board Meeting",
+                        role: "CFO",
+                        name: "João Carlos",
+                        text: "May I interject for a moment? I believe we have a different figure for Q4 revenue.",
+                        context: "João needs to correct a financial statement during a high-stakes board discussion.",
+                        brazilEquiv: "Com licença, mas...",
+                        brazilTip: "'Com licença, mas...' (Excuse me, but...) is common but less formal. 'May I interject for a moment?' is more deferential and appropriate for interrupting senior figures in a formal setting, showing greater respect for hierarchy."
+                    },
+                    {
+                        company: "Client Presentation",
+                        role: "Account Manager",
+                        name: "Laura Mendes",
+                        text: "May I interject for a moment? I'd like to clarify our proposed timeline for phase two.",
+                        context: "Laura needs to provide a crucial clarification to a client during a detailed presentation.",
+                        brazilEquiv: "Posso falar um instante?",
+                        brazilTip: "'Posso falar um instante?' (Can I speak for a moment?) is okay, but 'May I interject' specifically implies inserting a point into an ongoing discussion, which is more precise and professional in English."
+                    },
+                    {
+                        company: "Team Strategy Session",
+                        role: "Senior Analyst",
+                        name: "Marcos Pereira",
+                        text: "May I interject for a moment? I have some competitive analysis data that's relevant to this discussion.",
+                        context: "Marcos has new data that could change the direction of the team's strategy discussion.",
+                        brazilEquiv: "Queria adicionar algo.",
+                        brazilTip: "'Queria adicionar algo' (I wanted to add something) is too informal and might be perceived as less urgent. 'May I interject' conveys that the point is important enough to pause the current flow."
+                    },
+                    {
+                        company: "University Lecture (Guest Speaker)",
+                        role: "Professor",
+                        name: "Nadia Souza",
+                        text: "May I interject for a moment? I'd like to draw attention to a key theoretical framework related to this point.",
+                        context: "Nadia is a guest speaker in a lecture and wants to add an academic point.",
+                        brazilEquiv: "Gostaria de fazer uma observação.",
+                        brazilTip: "'Gostaria de fazer uma observação' (I'd like to make an observation) is good, but 'May I interject' is more direct in seeking permission to break the flow, which is often necessary in a lecture setting."
+                    },
+                    {
+                        company: "Negotiation Meeting",
+                        role: "Legal Counsel",
+                        name: "Otávio Lima",
+                        text: "May I interject for a moment? There's a legal clause we need to review before proceeding.",
+                        context: "Otávio identifies a critical legal detail during a negotiation.",
+                        brazilEquiv: "Preciso interromper.",
+                        brazilTip: "'Preciso interromper' (I need to interrupt) is too blunt. 'May I interject' is a much softer and more respectful way to pause a sensitive negotiation, preserving goodwill."
+                    }
+                ],
+                exercise: {
+                    prompt: "Translate: 'Posso interromper por um momento? Tenho uma pergunta importante sobre o cronograma.'",
+                    keywords: ["may i interject", "moment", "important question", "timeline"],
+                    successMsg: "Perfect! You've mastered the art of polite interruption!",
+                    failMsg: "Not quite. Remember 'May I interject for a moment?' for a formal and respectful interruption."
+                }
+            },
+            "thrilled": {
+                title: "Thrilled: Expressing Enthusiasm",
+                why: "The word 'thrilled' is a powerful adjective to express intense excitement, pleasure, or enthusiasm. It's much stronger than 'happy' or 'pleased' and conveys a genuine, high level of positive emotion. Understanding its various usages allows for more nuanced and impactful communication of positive feelings in professional and personal contexts.",
+                diagramCode: "", // Placeholder for future diagram
+                specificSituation: {
+                    title: "Different Usages of 'Thrilled'",
+                    intro: "The word 'thrilled' can be used in various contexts to convey strong positive emotions.",
+                    points: [
+                        {
+                            text: "Thrilled to Announce",
+                            explanation: "Used for formal announcements of good news, showing collective excitement.",
+                            color: "#ffe600" // h-yellow
+                        },
+                        {
+                            text: "Thrilled to Be Part Of",
+                            explanation: "Expressing genuine excitement and gratitude for inclusion in a project or team.",
+                            color: "#00f2ff" // h-cyan
+                        },
+                        {
+                            text: "Thrilled with the Results",
+                            explanation: "Conveying strong satisfaction and positive surprise about outcomes.",
+                            color: "#ff00aa" // h-pink
+                        },
+                        {
+                            text: "Thrilled for Someone",
+                            explanation: "Expressing genuine happiness for another person's success or good fortune.",
+                            color: "#ffe600" // h-yellow
+                        },
+                        {
+                            text: "Thrilled to Meet/Work With",
+                            explanation: "Showing high enthusiasm and anticipation for a new professional connection or collaboration.",
+                            color: "#00f2ff" // h-cyan
+                        }
+                    ]
+                },
+                comparison: {
+                    title: "Levels of Happiness",
+                    items: [
+                        {
+                            phrase1: "I'm thrilled.",
+                            context1: "Very excited, highly pleased.",
+                            phrase2: "I'm happy.",
+                            context2: "General positive feeling, less intense."
+                        },
+                        {
+                            phrase1: "We are thrilled to announce...",
+                            context1: "Formal, conveys significant positive news.",
+                            phrase2: "We are pleased to announce...",
+                            context2: "Formal, but less enthusiastic."
+                        }
+                    ]
+                },
+                powerMove: {
+                    title: "Elevating Your Enthusiasm",
+                    bad: {
+                        label: "Understated",
+                        text: "I'm glad about the new project."
+                    },
+                    good: {
+                        label: "Impactful",
+                        text: "I'm absolutely thrilled about the new project and the opportunities it presents!"
+                    },
+                    note: "Using 'thrilled' adds significant emotional weight and sincerity to your positive statements, making them more memorable and impactful."
+                },
+                scenarios: [
+                    {
+                        company: "Startup Accelerator",
+                        role: "CEO",
+                        name: "Vanessa Costa",
+                        text: "We are thrilled to announce our latest funding round, which will fuel our expansion into new markets.",
+                        context: "Vanessa is making a public announcement about a major company milestone.",
+                        brazilEquiv: "Estamos muito felizes em anunciar.",
+                        brazilTip: "'Estamos muito felizes em anunciar' (We are very happy to announce) is common. 'Thrilled' conveys a higher, more professional level of excitement and significance for a major announcement, aligning with English business communication norms."
+                    },
+                    {
+                        company: "International NGO",
+                        role: "Program Director",
+                        name: "Wilson Santos",
+                        text: "I'm thrilled to be part of this initiative to bring clean water to remote communities.",
+                        context: "Wilson is expressing his commitment to a new humanitarian project.",
+                        brazilEquiv: "Estou muito contente em participar.",
+                        brazilTip: "'Estou muito contente em participar' (I am very pleased to participate) is good. 'Thrilled' adds a layer of deep personal enthusiasm and passion, which can be very motivating in an NGO context."
+                    },
+                    {
+                        company: "Tech Recruitment Firm",
+                        role: "Recruitment Specialist",
+                        name: "Xavier Lima",
+                        text: "We were thrilled with the caliber of candidates from the recent university fair.",
+                        context: "Xavier is reporting positive results from a recruitment event.",
+                        brazilEquiv: "Ficamos muito satisfeitos com.",
+                        brazilTip: "'Ficamos muito satisfeitos com' (We were very satisfied with) is accurate. 'Thrilled' suggests a level of pleasant surprise and excitement beyond mere satisfaction, indicating exceptional quality."
+                    },
+                    {
+                        company: "Publishing House",
+                        role: "Editor-in-Chief",
+                        name: "Yara Almeida",
+                        text: "I'm thrilled for Maria; her new novel is already a bestseller!",
+                        context: "Yara is congratulating an author on her success.",
+                        brazilEquiv: "Estou muito feliz pela Maria.",
+                        brazilTip: "'Estou muito feliz pela Maria' (I am very happy for Maria) is standard. 'Thrilled' conveys a more intense, almost vicarious joy, making the compliment more impactful and sincere in English."
+                    },
+                    {
+                        company: "Architectural Design Studio",
+                        role: "Lead Architect",
+                        name: "Zeca Pereira",
+                        text: "I'm thrilled to work with such an innovative team on this groundbreaking project.",
+                        context: "Zeca is meeting his new project team for the first time.",
+                        brazilEquiv: "Estou animado para trabalhar com.",
+                        brazilTip: "'Estou animado para trabalhar com' (I'm excited to work with) is common. 'Thrilled' elevates the excitement to a more profound level, suggesting deep pleasure and anticipation, which can set a very positive tone for a new collaboration."
+                    }
+                ],
+                exercise: {
+                    prompt: "Translate: 'Estamos muito entusiasmados com a oportunidade de colaborar neste projeto inovador.'",
+                    keywords: ["thrilled", "opportunity", "collaborate", "innovative project"],
+                    successMsg: "Fantastic! 'Thrilled' perfectly conveys that high level of enthusiasm!",
+                    failMsg: "Not quite. Remember 'thrilled' is a strong word for intense excitement and pleasure."
+                }
+            }
+        };
+
+        let currentKey = 'my-apologies'; // Set initial tab to the first new tab
+
+        async function renderContent(key) {
+            currentKey = key;
+            const container = document.getElementById('content-area');
+            const data = lessonData[key];
+
+            if (!data) {
+                container.innerHTML = `
+                    <div class="intro-section">
+                        <h2 class="intro-title">Welcome to Placeholder Tab 1</h2>
+                        <p class="intro-text">This tab is currently empty. Please provide content for it!</p>
+                    </div>
+                `;
+                return;
+            }
+
+            // Generate Specific Situation HTML
+            let situationHTML = '';
+            if (data.specificSituation) {
+                const situationPointsHTML = data.specificSituation.points.map(p => `
+                    <div class="situation-point">
+                        <span class="situation-point-text" style="color: ${p.color};">${p.text}</span>
+                        <span class="situation-point-explanation">${p.explanation}</span>
+                    </div>
+                `).join('');
+
+                situationHTML = `
+                    <div class="situation-box">
+                        <div class="situation-title"><span class="icon">💡</span> ${data.specificSituation.title}</div>
+                        <p class="situation-text">${data.specificSituation.intro}</p>
+                        <div class="situation-points-grid">
+                            ${situationPointsHTML}
+                        </div>
+                    </div>
+                `;
+            }
+
+            // Generate Comparison HTML
+            let comparisonHTML = '';
+            if (data.comparison) {
+                comparisonHTML = `
+                    <div class="comparison-box">
+                        <div class="comp-title">⚖️ ${data.comparison.title}</div>
+                        ${data.comparison.items.map(item => `
+                            <div class="comp-grid">
+                                <div class="comp-card">
+                                    <div class="phrase">${item.phrase1}</div>
+                                    <div class="context">${item.context1}</div>
+                                </div>
+                                <div class="comp-vs">VS</div>
+                                <div class="comp-card">
+                                    <div class="phrase">${item.phrase2}</div>
+                                    <div class="context">${item.context2}</div>
+                                </div>
+                            </div>
+                        `).join('')}
+                    </div>
+                `;
+            }
+
+            // Generate Power Move HTML
+            let powerHTML = '';
+            if (data.powerMove) {
+                powerHTML = `
+                    <div class="power-section">
+                        <div class="power-title">🚀 ${data.powerMove.title}</div>
+                        <div class="power-grid">
+                            <div class="power-example-card bad">
+                                <span class="label">${data.powerMove.bad.label}</span>
+                                <span class="text">${data.powerMove.bad.text}</span>
+                            </div>
+                            <div class="power-example-card good">
+                                <span class="label">${data.powerMove.good.label}</span>
+                                <span class="text">${data.powerMove.good.text}</span>
+                            </div>
+                        </div>
+                        ${data.powerMove.note ? `<p class="power-note" style="color: var(--text-muted);">${data.powerMove.note}</p>` : ''}
+                    </div>
+                `;
+            }
+
+            // Distinction Matrix (Not used in new content, but kept for structure)
+            let distinctionHTML = '';
+            if (data.distinctionMatrix) {
+                distinctionHTML = `
+                    <div class="distinction-section">
+                        <div class="distinction-title">The Distinction Matrix</div>
+                        <div class="distinction-grid">
+                            ${data.distinctionMatrix.map(d => `
+                                <div class="dist-card ${d.type}">
+                                    <div class="dist-head">${d.title}</div>
+                                    <div class="dist-def">${d.def}</div>
+                                    <div class="dist-ex">Ex: ${d.ex}</div>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+                `;
+            }
+
+            // Bridge Expression Section (now handles bridgeExamples, mayIExamples, and mayIExpressionExamples)
+            let bridgeHTML = '';
+            if (data.bridgeExamples || data.mayIExamples || data.mayIExpressionExamples) {
+                let examplesToUse;
+                let titleText;
+
+                if (data.mayIExpressionExamples) {
+                    examplesToUse = data.mayIExpressionExamples;
+                    titleText = "Contextual Uses of 'May I?' Expression";
+                } else if (data.mayIExamples) {
+                    examplesToUse = data.mayIExamples;
+                    titleText = "Versatile Uses of 'May I?'";
+                } else {
+                    examplesToUse = data.bridgeExamples;
+                    titleText = "Strategic Integration with Discourse Markers"; // New title for I Beg to Differ's bridgeExamples
+                }
+
+                bridgeHTML = `
+                    <div class="bridge-section">
+                        <div class="bridge-title">🌉 ${titleText}</div>
+                        <div class="bridge-grid">
+                            ${examplesToUse.map(b => `
+                                <div class="bridge-card">
+                                    <div class="bridge-example">${b.text}</div>
+                                    <div class="bridge-context">${b.context}</div>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+                `;
+            }
+
+            // Generate Scenarios HTML
+            let scenariosHTML = data.scenarios.map(s => `
+                <div class="card">
+                    <div class="card-header">
+                        <span>${s.company}</span>
+                        <span>${s.role}: ${s.name}</span>
+                    </div>
+                    <div class="scenario-text">${s.text}</div>
+                    <div class="context-text">${s.context}</div>
+
+                    <div class="brazil-box">
+                        <div class="brazil-header">
+                            <div class="flag-icon">🇧🇷</div>
+                            <div>
+                                <span class="brazil-equiv-label">Real Equivalent</span>
+                                <span class="brazil-equiv-text">${s.brazilEquiv || data.brazilEquiv}</span>
+                            </div>
+                        </div>
+                        <div class="brazil-explanation">${s.brazilTip || data.brazilTip}</div>
+                    </div>
+                </div>
+            `).join('');
+
+            // Full HTML Injection
+            container.innerHTML = `
+                <div class="intro-section">
+                    <h2 class="intro-title">${data.title}</h2>
+                    <p class="intro-text">${data.why}</p>
+
+                    ${situationHTML}
+
+                    <!-- Diagram Container -->
+                    ${data.diagramCode ? `
+                    <div class="diagram-container">
+                        <span class="diagram-label">Visual Logic</span>
+                        <div class="mermaid">
+                            ${data.diagramCode}
+                        </div>
+                    </div>
+                    ` : ''}
+
+                    ${comparisonHTML}
+                    ${powerHTML}
+                    ${distinctionHTML}
+                    ${bridgeHTML}
+                </div>
+
+                <div class="scenarios-grid">
+                    ${scenariosHTML}
+                </div>
+
+                <div class="exercise-section">
+                    <p class="prompt">${data.exercise.prompt}</p>
+                    <input type="text" id="user-input" class="input-area" placeholder="Type your translation here..." onkeypress="handleEnter(event)">
+                    <br>
+                    <button class="check-btn" onclick="checkAnswer()">Check Answer</button>
+                    <div id="feedback-msg" class="feedback"></div>
+                </div>
+            `;
+
+            // Re-run Mermaid to render the new diagram
+            if (data.diagramCode) {
+                const mermaidDiv = document.querySelector('.mermaid');
+                if (mermaidDiv) {
+                    mermaidDiv.removeAttribute('data-processed'); // Clear previous diagram attributes
+                    try {
+                        await mermaid.run({
+                            nodes: [mermaidDiv]
+                        });
+                    } catch (e) {
+                        console.log("Mermaid error:", e);
+                    }
+                }
+            }
+        }
+
+        function switchTab(key) {
+            // Update Buttons
+            document.querySelectorAll('.nav-btn').forEach(btn => btn.classList.remove('active'));
+            // Use event.currentTarget to ensure 'this' refers to the button clicked
+            const clickedButton = event.currentTarget;
+            clickedButton.classList.add('active');
+
+            // Render Content
+            renderContent(key);
+        }
+
+        function checkAnswer() {
+            const input = document.getElementById('user-input').value.toLowerCase();
+            const feedback = document.getElementById('feedback-msg');
+            const data = lessonData[currentKey].exercise;
+
+            // Check if all keywords are present (simple validation)
+            const hitCount = data.keywords.filter(word => input.includes(word.toLowerCase())).length;
+
+            // Logic: If they hit the main phrase or most keywords
+            // Adjusted logic for more flexibility in keyword matching
+            const isCorrect = data.keywords.some(keyword => input.includes(keyword.toLowerCase())) &&
+                              hitCount >= Math.ceil(data.keywords.length / 2); // At least half the keywords, or the main one
+
+            if (isCorrect) {
+                feedback.textContent = data.successMsg;
+                feedback.className = "feedback success";
+            } else {
+                feedback.textContent = data.failMsg;
+                feedback.className = "feedback error";
+            }
+        }
+
+        function handleEnter(e) {
+            if (e.key === 'Enter') checkAnswer();
+        }
+
+        // Initial Render
+        renderContent('my-apologies'); // Render the first tab ('my-apologies') initially
+
+    </script>
+</body>
+</html>
